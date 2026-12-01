@@ -1,8 +1,10 @@
 import { redirect } from "next/navigation";
-import { reviewsApi } from "@/lib/reviewsAuth";
+import { authIssuer } from "@/lib/auth/config";
 import { currentUser } from "@/lib/serverBackend";
 
 export default async function ProfilePage() {
   if (!await currentUser()) redirect("/auth/sign-in?next=/profile");
-  redirect(`${reviewsApi}/auth/account`);
+  const issuer = authIssuer();
+  if (!issuer) return null;
+  redirect(new URL("/account", issuer).href);
 }

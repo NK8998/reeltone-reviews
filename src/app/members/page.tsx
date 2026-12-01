@@ -1,6 +1,7 @@
 "use client";
 
 import Footer from "@/components/reusables/Footer/Footer";
+import Avatar from "@/components/reusables/Avatar";
 import Navbar from "@/components/reusables/Navbar/Navbar";
 import React, { useCallback, useState, useEffect } from "react";
 import { useUser } from "@/context/AuthContext";
@@ -111,15 +112,10 @@ const Members: React.FC = () => {
                       : "bg-slate-800 text-gray-100"
                   }`}
               >
-                <img
+                <Avatar
                   src={member.pfp_url}
                   alt={`${member.username}'s profile`}
                   className='w-16 h-16 rounded-full mr-6 object-cover border-2 border-gray-600'
-                  onError={(e) => {
-                    e.currentTarget.onerror = null; // prevents infinite loop
-                    e.currentTarget.src =
-                      "https://placehold.co/100x100/1F2937/FFFFFF?text=PFP";
-                  }}
                 />
                 <div className='flex-grow'>
                   <h3 className='text-xl font-bold mb-1'>{member.username}</h3>

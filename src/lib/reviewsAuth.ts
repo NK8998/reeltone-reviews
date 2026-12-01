@@ -1,4 +1,3 @@
-export const reviewsCookie = "reeltone_reviews";
 export const reviewsApi = "/api/reeltone";
 
 export type ReviewsUser = {

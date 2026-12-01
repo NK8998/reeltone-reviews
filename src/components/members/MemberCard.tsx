@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Avatar from "@/components/reusables/Avatar";
 import { useUser } from "@/context/AuthContext";
 import { useQueryClient } from "@tanstack/react-query";
 import { Minus, Plus } from "lucide-react";
@@ -40,7 +41,7 @@ export default function MemberCard({
 
   return (
     <div className='member-card'>
-      <img src={member.pfp_url} alt={member.username} />
+      <Avatar src={member.pfp_url} alt={member.username} />
       <h3>{member.username}</h3>
       {user && String(user.id) !== String(member.user_id) && followButton && (
         <button

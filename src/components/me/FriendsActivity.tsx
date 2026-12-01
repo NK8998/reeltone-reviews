@@ -6,6 +6,7 @@ import { FilmPageReview } from "@/types/types";
 import { Splide, SplideSlide } from "@splidejs/react-splide";
 import "./style.css";
 import Link from "next/link";
+import Avatar from "../reusables/Avatar";
 import Rating from "../reusables/Comment/Rating";
 
 interface FriendsActivityProps {
@@ -65,8 +66,8 @@ export default function FriendsActivity({
                       className='absolute bottom-0 left-0 right-0 bg-opacity-50 text-white p-1 text-sm w-full flex gap-1 overflow-hidden text-ellipsis'
                       style={{ backgroundColor: "#747c7c" }}
                     >
-                      <img
-                        src={activity.pfp_url ?? "/svgs/default-user-icon.svg"}
+                      <Avatar
+                        src={activity.pfp_url}
                         alt={activity.username}
                         className='w-5 h-5 rounded-full inline-block mr-2'
                       />

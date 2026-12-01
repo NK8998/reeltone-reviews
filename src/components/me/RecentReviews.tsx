@@ -1,4 +1,5 @@
 import { FilmPageReview } from "@/types/types";
+import Avatar from "../reusables/Avatar";
 import Rating from "../reusables/Comment/Rating";
 import Link from "next/link";
 
@@ -40,7 +41,7 @@ export default function FilmReviewGrid({ reviews }: FilmReviewGridProps) {
               <div className='flex items-center justify-between mb-2'>
                 <div className='flex items-center gap-2'>
                   {review.pfp_url ? (
-                    <img
+                    <Avatar
                       src={review.pfp_url}
                       alt={review.username}
                       className='w-8 h-8 rounded-full object-cover'

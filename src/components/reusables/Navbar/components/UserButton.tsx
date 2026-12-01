@@ -1,8 +1,9 @@
 "use client";
 import { AccountSvg, LogoutSvg } from "@/assets/icons";
+import Avatar from "@/components/reusables/Avatar";
 import { useUser } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
-import { MouseEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import useSignOut from "@/hooks/useSignOut";
 
 export default function UserButton() {
@@ -29,12 +30,6 @@ export default function UserButton() {
     };
   }, []);
 
-  const handleImageLoadingError = (
-    e: React.SyntheticEvent<HTMLImageElement, Event>
-  ) => {
-    e.currentTarget.src = "/default-user-icon.svg";
-  };
-
   const handleClick = () => {
     router.push("/profile");
   };
@@ -43,12 +38,11 @@ export default function UserButton() {
 
   return (
     <div className='pfp-container'>
-      <img
+      <Avatar
         onClick={() => setOptionsOpen(!optionsOpen)}
         className='pfp'
-        src={user?.imageUrl ? user.imageUrl : "/svgs/default-user-icon.svg"}
+        src={user?.imageUrl}
         alt='profile picture'
-        onError={handleImageLoadingError}
       />
 
       <div className={`options-container ${optionsOpen ? "open" : ""}`}>

@@ -5,6 +5,7 @@ import { useState } from "react";
 import CommentForm from "./CommentForm";
 import { Delete, Edit, Edit2Icon } from "lucide-react";
 import { useUser } from "@/context/AuthContext";
+import Avatar from "../Avatar";
 
 interface CommentProps {
   filmId?: number;
@@ -45,7 +46,7 @@ export default function Comment({
       ? review.author_details.avatar_path
       : "pfp_url" in review
         ? review.pfp_url
-        : "/svgs/default-user-icon.svg";
+        : null;
 
   const filmIdId = "film_id" in review ? review.film_id : filmId || 0;
   const filmTitle = "film_title" in review ? review.film_title : "";
@@ -74,8 +75,9 @@ export default function Comment({
       ) : (
         <>
           <div className='comment-upper comment-part'>
-            <img
-              src={imgUrl ?? "/svgs/default-user-icon.svg"}
+            <Avatar
+              src={imgUrl}
+              alt=""
               className='review-pfp'
             />
             <div className='comment-content'>
