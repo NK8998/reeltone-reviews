@@ -3,7 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import * as oidc from "openid-client";
 import { authConfig } from "@/lib/auth/config";
 import { authError, backendRequestId, logAuth } from "@/lib/auth/diagnostics";
-import { callbackPath, signInProvider } from "@/lib/auth/oidc";
+import { authFailure } from "@/lib/auth/failure-response";
+import { callbackPath, safeNext, signInProvider } from "@/lib/auth/oidc";
 import { attemptCookie, readCookie, sessionCookie, writeCookie, type Attempt } from "@/lib/auth/session";
 import type { ReviewsUser } from "@/lib/reviewsAuth";
 import { getBackendUrl } from "@/lib/serverBackend";
@@ -14,12 +15,10 @@ export async function GET(request: NextRequest) {
   const config = authConfig();
   if (!config) {
     logAuth("reviews.signin_failed", { requestId, stage: "configuration" }, true);
-    return new NextResponse("Reviews sign-in is not configured.", { status: 503, headers });
+    return authFailure(503, headers);
   }
   const attempt = await readCookie<Attempt>(attemptCookie);
-  const failure = new NextResponse("Sign-in could not finish. Start again from Reviews.", {
-    status: 400, headers,
-  });
+  const failure = authFailure(400, headers, "sign-in", attempt ? safeNext(attempt.next) : undefined);
   failure.cookies.delete(attemptCookie);
   let stage = "attempt_cookie";
   const fail = (details: Record<string, string | number | undefined>) => {
