@@ -16,6 +16,10 @@ export function backendRequestId(response: Response) {
 }
 
 export function authError(error: unknown) {
+  if (error instanceof oidc.WWWAuthenticateChallengeError) {
+    const code = error.cause.find(({ parameters }) => parameters.error && oauthErrors.has(parameters.error))?.parameters.error;
+    return { reason: code ?? "authentication_challenge", status: error.status, backendRequestId: backendRequestId(error.response) };
+  }
   if (error instanceof oidc.ResponseBodyError || error instanceof oidc.AuthorizationResponseError) {
     return {
       reason: oauthErrors.has(error.error) ? error.error : "oauth_error",
