@@ -108,6 +108,8 @@
   border-radius: 100%;
 }
 
+.pfp-trigger { display: block; border-radius: 100%; cursor: pointer; }
+
 .pfp-container img {
   min-width: 35px;
   min-height: 35px;
@@ -141,7 +143,7 @@
   transform: translateY(0);
 }
 
-.options-container button {
+.options-container :is(button, a) {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -159,7 +161,7 @@
   height: 15px;
 }
 
-.options-container button:hover {
+.options-container :is(button, a):hover {
   background-color: rgba(189, 189, 184, 0.146);
 }
 

@@ -33,6 +33,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const destination = oidc.buildAuthorizationUrl(await signInProvider(config), {
       redirect_uri: new URL(callbackPath, config.site).href,
       scope: "openid profile email",
+      prompt: "login",
       code_challenge: await oidc.calculatePKCECodeChallenge(attempt.verifier), code_challenge_method: "S256",
       state: attempt.state, nonce: attempt.nonce,
       ...(action === "sign-up" ? { login_hint: "signup" } : {}),
